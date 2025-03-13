@@ -1,0 +1,25 @@
+<%# app/views/home/index.html.erb %>
+<div class="container">
+  <h1>Welcome to Your CMS</h1>
+  
+  <div class="row">
+    <div class="col-md-4">
+      <h2>Latest News</h2>
+      <% if @news.any? %>
+        <% @news.each do |news_item| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title"><%= news_item.title %></h5>
+              <p class="card-text"><%= truncate(news_item.body, length: 150) %></p>
+              <p><%= news_item.reference %></p>
+              <p class="text-muted small">Posted: <%= news_item.created_at.strftime("%B %d, %Y") %></p>
+              <%= link_to "Read more", news_path(news_item), class: "btn btn-sm btn-primary" %>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p>No news available.</p>
+      <% end %>
+    </div>
+  </div>
+</div>
